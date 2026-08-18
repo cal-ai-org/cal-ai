@@ -1,0 +1,9 @@
+{
+  "name": "file_search",
+  "version": "1.0.0",
+  "description": "Searches for local files by pattern and extension.",
+  "author": "Cal Team",
+  "entrypoint": "plugin.py",
+  "permissions": ["filesystem"],
+  "config_defaults": {}
+}

@@ -1,0 +1,9 @@
+{
+  "name": "clipboard",
+  "version": "1.0.0",
+  "description": "Reads and writes system clipboard.",
+  "author": "Cal Team",
+  "entrypoint": "plugin.py",
+  "permissions": ["clipboard"],
+  "config_defaults": {}
+}

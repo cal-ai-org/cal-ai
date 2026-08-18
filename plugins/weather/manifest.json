@@ -1,0 +1,12 @@
+{
+  "name": "weather",
+  "version": "1.0.0",
+  "description": "Gets current weather and forecast for any city.",
+  "author": "Cal Team",
+  "entrypoint": "plugin.py",
+  "permissions": ["internet", "location"],
+  "config_defaults": {
+    "units": "metric",
+    "default_city": "New York"
+  }
+}

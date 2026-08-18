@@ -1,0 +1,9 @@
+{
+  "name": "wikipedia",
+  "version": "1.0.0",
+  "description": "Performs Wikipedia lookups and returns article summaries.",
+  "author": "Cal Team",
+  "entrypoint": "plugin.py",
+  "permissions": ["internet"],
+  "config_defaults": {}
+}

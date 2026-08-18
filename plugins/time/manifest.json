@@ -1,0 +1,9 @@
+{
+  "name": "time",
+  "version": "1.0.0",
+  "description": "Gets current time and date in specified timezone.",
+  "author": "Cal Team",
+  "entrypoint": "plugin.py",
+  "permissions": ["location"],
+  "config_defaults": {}
+}

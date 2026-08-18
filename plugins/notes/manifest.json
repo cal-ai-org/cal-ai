@@ -1,0 +1,9 @@
+{
+  "name": "notes",
+  "version": "1.0.0",
+  "description": "Saves and retrieves quick user notes.",
+  "author": "Cal Team",
+  "entrypoint": "plugin.py",
+  "permissions": ["filesystem"],
+  "config_defaults": {}
+}

@@ -1,0 +1,9 @@
+{
+  "name": "calculator",
+  "version": "1.0.0",
+  "description": "Evaluates mathematical expressions safely.",
+  "author": "Cal Team",
+  "entrypoint": "plugin.py",
+  "permissions": [],
+  "config_defaults": {}
+}

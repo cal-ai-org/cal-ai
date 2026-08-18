@@ -1,0 +1,9 @@
+{
+  "name": "music_player",
+  "version": "1.0.0",
+  "description": "Abstract music player controlling playback, pause, and volume.",
+  "author": "Cal Team",
+  "entrypoint": "plugin.py",
+  "permissions": ["internet"],
+  "config_defaults": {}
+}

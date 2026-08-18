@@ -1,0 +1,73 @@
+system:
+  name: "Cal"
+  environment: "development"
+  debug: true
+
+logging:
+  level: "DEBUG"
+  format: "console"  # console or json
+  file_path: "logs/cal.log"
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 1024
+  format: "int16"
+  input_device_index: null
+  output_device_index: null
+
+wakeword:
+  engine: "dummy" # dummy, openwakeword, picovoice
+  keyword: "hey cal"
+  sensitivity: 0.5
+  model_path: null
+
+vad:
+  engine: "energy" # energy, webrtc, silero
+  threshold: 0.02
+  silence_duration_ms: 800
+
+stt:
+  engine: "mock" # mock, faster_whisper, whisper_cpp, vosk, openai, deepgram
+  language: "en"
+  api_key: null
+  model: "base"
+
+tts:
+  engine: "mock" # mock, edge, openai, pyttsx
+  voice: "en-US-AvaNeural"
+  speed: 1.0
+  api_key: null
+
+llm:
+  provider: "mock" # mock, openai, anthropic, gemini, ollama, llama_cpp
+  model: "gpt-4o-mini"
+  temperature: 0.7
+  max_tokens: 500
+  api_key: null
+  base_url: null
+
+memory:
+  sqlite_path: "cal_memory.db"
+  short_term_capacity: 20
+  semantic_backend: "builtin" # builtin, faiss, chroma, lancedb
+
+context:
+  user_name: "User"
+  assistant_name: "Cal"
+  location: "New York"
+
+permissions:
+  microphone: true
+  filesystem: true
+  internet: true
+  clipboard: true
+  notifications: true
+  camera: false
+  location: true
+
+networking:
+  host: "127.0.0.1"
+  port: 8080
+  enable_api: true
+  enable_dashboard: true
