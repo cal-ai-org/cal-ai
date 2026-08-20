@@ -10,16 +10,23 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [
-    { name = "Cal AI Team" }
+    { name = "Cal.AI team" }
 ]
+
 dependencies = [
     "pydantic>=2.0.0",
     "pyyaml>=6.0",
     "structlog>=23.1.0",
     "psutil>=5.9.0",
-    "pytest>=8.0.0",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0", "ruff>=0.5.0", "mypy>=1.10.0"]
+audio = ["sounddevice>=0.4.6", "numpy>=1.26", "webrtcvad>=2.0.10"]
+stt = ["faster-whisper>=1.0.0", "vosk>=0.3.45"]
+tts = ["edge-tts>=6.1.0", "pyttsx3>=2.90"]
+llm = ["openai>=1.30.0", "anthropic>=0.30.0", "google-genai>=0.3.0", "httpx>=0.27.0"]
+vector = ["faiss-cpu>=1.8.0", "chromadb>=0.5.0", "lancedb>=0.9]
 
 [project.scripts]
 cal = "cal.cli.main:main"
