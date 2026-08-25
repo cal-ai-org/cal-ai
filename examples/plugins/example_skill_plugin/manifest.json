@@ -1,0 +1,12 @@
+{
+  "name": "example_skill",
+  "version": "1.0.0",
+  "description": "Example skill/tool plugin that provides custom greeting actions.",
+  "author": "Cal Contributor",
+  "entrypoint": "plugin.py",
+  "plugin_type": "skill",
+  "permissions": [],
+  "config_defaults": {
+    "default_greeting": "Welcome back"
+  }
+}

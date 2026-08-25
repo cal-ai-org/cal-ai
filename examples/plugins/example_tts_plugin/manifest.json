@@ -1,0 +1,13 @@
+{
+  "name": "example_tts",
+  "version": "1.0.0",
+  "description": "Example custom TTS engine plugin.",
+  "author": "Cal Contributor",
+  "entrypoint": "plugin.py",
+  "plugin_type": "tts",
+  "engine_id": "example_chime_tts",
+  "permissions": [],
+  "config_defaults": {
+    "pitch_frequency": 440
+  }
+}

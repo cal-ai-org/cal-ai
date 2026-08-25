@@ -1,54 +1,210 @@
-# Cal Plugin SDK & Developer Guide
+# Cal Universal Plugin SDK & Developer Guide
 
-Plugins extend Cal with new capabilities and tools accessible by LLM reasoning engines.
+Cal features a **Universal Plugin System**. In Cal, **everything is a plugin**:
+- **Skill / Tool Plugins** (`SkillPlugin`)
+- **Speech-To-Text Plugins** (`STTPlugin`)
+- **Text-To-Speech Plugins** (`TTSPlugin`)
+- **Wake Word Plugins** (`WakeWordPlugin`)
+- **Voice Activity Detection Plugins** (`VADPlugin`)
+- **LLM / Reasoning Provider Plugins** (`LLMPlugin`)
+- **Semantic Vector Memory Plugins** (`MemoryPlugin`)
+- **Hardware & IoT Device Plugins** (`DevicePlugin`)
 
-## Plugin Anatomy
+When Cal starts, the `PluginLoader` automatically scans `plugins/` (and any custom directories), inspects the plugin manifest and base class, and dynamically auto-wires the plugin to the respective subsystem manager without requiring any changes to core code.
 
-Every plugin resides in its own directory under `plugins/`:
+---
 
-```
-plugins/my_plugin/
+## 📁 Plugin Anatomy
+
+Every plugin resides in its own folder:
+
+```text
+plugin_folder/
 ├── manifest.json
 ├── plugin.py
 └── config.yaml
 ```
 
-### 1. `manifest.json`
+### `manifest.json` Reference
 
 ```json
 {
-  "name": "my_plugin",
+  "name": "my_custom_engine",
   "version": "1.0.0",
-  "description": "Short summary of what this plugin does.",
+  "description": "Description of the plugin",
   "author": "Your Name",
   "entrypoint": "plugin.py",
-  "permissions": ["internet"],
+  "plugin_type": "tts",
+  "engine_id": "my_chime_tts",
+  "permissions": ["microphone", "internet"],
   "config_defaults": {
-    "api_url": "https://api.example.com"
+    "pitch": 440
   }
 }
 ```
 
-### 2. `plugin.py`
+* `plugin_type`: One of `"skill"`, `"stt"`, `"tts"`, `"wakeword"`, `"vad"`, `"llm"`, `"memory"`, `"device"`.
+* `engine_id`: Identifier used when hot-swapping or selecting this engine in configuration (`cal.yaml`).
+
+---
+
+## 🛠️ Plugin Types & Code Examples
+
+### 1. Skill / Tool Plugin (`SkillPlugin`)
 
 ```python
 from typing import Dict, Any
-from cal.plugins.sdk import Plugin
+from cal.plugins.sdk import SkillPlugin
 
-class MyCustomPlugin(Plugin):
-    name = "MyPlugin"
-    description = "Fetches custom data."
-    permissions = ["internet"]
+class WeatherSkillPlugin(SkillPlugin):
+    name = "Weather"
+    description = "Fetches current weather."
 
     tool_schema = {
         "type": "object",
         "properties": {
-            "query": {"type": "string", "description": "Query string"}
+            "location": {"type": "string", "description": "City name"}
         },
-        "required": ["query"]
+        "required": ["location"]
     }
 
     async def execute(self, arguments: Dict[str, Any]) -> Dict[str, Any]:
-        query = arguments.get("query", "")
-        return {"status": "success", "result": f"Processed: {query}"}
+        loc = arguments.get("location", "New York")
+        return {"temperature": "72°F", "condition": "Sunny", "location": loc}
 ```
+
+### 2. Speech-To-Text Engine Plugin (`STTPlugin`)
+
+```python
+from typing import AsyncGenerator
+from cal.plugins.sdk import STTPlugin
+from cal.stt.base import STTResult
+from cal.audio.base import AudioFrame
+
+class WhisperSTTPlugin(STTPlugin):
+    name = "CustomWhisper"
+    description = "Custom local STT model."
+
+    async def transcribe(self, audio_data: bytes, language: str | None = None) -> STTResult:
+        # Decode audio bytes using your model
+        return STTResult(text="Decoded speech text", confidence=0.99, language=language or "en")
+```
+
+### 3. Text-To-Speech Engine Plugin (`TTSPlugin`)
+
+```python
+from cal.plugins.sdk import TTSPlugin
+from cal.tts.base import TTSResult
+from cal.audio.base import AudioStreamSpec
+
+class CustomTTSPlugin(TTSPlugin):
+    name = "CustomTTS"
+    description = "Custom neural TTS engine."
+
+    async def synthesize(self, text: str, voice: str | None = None) -> TTSResult:
+        spec = AudioStreamSpec(sample_rate=16000, channels=1, chunk_size=1024)
+        # Synthesize raw 16-bit PCM audio bytes
+        pcm_bytes = b"\x00" * 32000
+        return TTSResult(audio_data=pcm_bytes, spec=spec, duration_seconds=1.0)
+```
+
+### 4. Wake Word Detection Plugin (`WakeWordPlugin`)
+
+```python
+from cal.plugins.sdk import WakeWordPlugin
+from cal.wakeword.base import WakeWordResult
+from cal.audio.base import AudioFrame
+
+class CustomWakeWordPlugin(WakeWordPlugin):
+    name = "CustomWakeWord"
+    description = "Custom neural wake word detector."
+
+    async def process_frame(self, frame: AudioFrame) -> WakeWordResult:
+        # Inspect PCM frame for keyword activation
+        return WakeWordResult(detected=False, keyword="hey cal", confidence=0.0, frame=frame)
+```
+
+### 5. Voice Activity Detection Plugin (`VADPlugin`)
+
+```python
+from cal.plugins.sdk import VADPlugin
+from cal.vad.base import VADResult
+from cal.audio.base import AudioFrame
+
+class CustomVADPlugin(VADPlugin):
+    name = "CustomVAD"
+    description = "Custom speech detector."
+
+    async def process_frame(self, frame: AudioFrame) -> VADResult:
+        # Detect whether audio frame contains active speech
+        return VADResult(is_speech=True, confidence=0.95, frame=frame)
+```
+
+### 6. LLM Reasoning Provider Plugin (`LLMPlugin`)
+
+```python
+from typing import List, Dict, Any
+from cal.plugins.sdk import LLMPlugin
+from cal.llm.base import ChatMessage, LLMResponse
+
+class CustomLLMPlugin(LLMPlugin):
+    name = "CustomLLM"
+    description = "Fine-tuned local or cloud LLM backend."
+
+    async def generate(
+        self,
+        messages: List[ChatMessage],
+        tools: List[Dict[str, Any]] | None = None,
+        temperature: float = 0.7,
+        max_tokens: int = 500
+    ) -> LLMResponse:
+        # Invoke your model and return response or tool calls
+        return LLMResponse(content="Response generated by custom LLM plugin.")
+```
+
+### 7. Semantic Vector Memory Plugin (`MemoryPlugin`)
+
+```python
+from typing import List, Dict, Any
+from cal.plugins.sdk import MemoryPlugin
+from cal.memory.semantic import VectorRecord
+
+class CustomVectorStorePlugin(MemoryPlugin):
+    name = "CustomVectorStore"
+
+    def add(self, doc_id: str, text: str, metadata: Dict[str, Any] | None = None) -> None:
+        pass
+
+    def search(self, query: str, top_k: int = 5) -> List[VectorRecord]:
+        return []
+
+    def delete(self, doc_id: str) -> bool:
+        return True
+```
+
+### 8. Device Plugin (`DevicePlugin`)
+
+```python
+from cal.plugins.sdk import DevicePlugin
+from cal.devices.base import AbstractDevice, DeviceType
+
+class SmartBulbPlugin(DevicePlugin):
+    name = "SmartBulb"
+
+    def get_device(self) -> AbstractDevice:
+        return MySmartBulbDevice()
+```
+
+---
+
+## ⚡ Examples Directory
+
+See full working examples for each plugin type under [`examples/plugins/`](file:///c:/Users/akulg/Desktop/Apps/Cal.ai/cal-ai/examples/plugins):
+- `examples/plugins/example_skill_plugin/`
+- `examples/plugins/example_stt_plugin/`
+- `examples/plugins/example_tts_plugin/`
+- `examples/plugins/example_wakeword_plugin/`
+- `examples/plugins/example_vad_plugin/`
+- `examples/plugins/example_llm_plugin/`
+- `examples/plugins/example_memory_plugin/`
+- `examples/plugins/example_device_plugin/`

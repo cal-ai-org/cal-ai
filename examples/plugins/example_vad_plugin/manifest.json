@@ -1,0 +1,13 @@
+{
+  "name": "example_vad",
+  "version": "1.0.0",
+  "description": "Example custom voice activity detection engine plugin.",
+  "author": "Cal Contributor",
+  "entrypoint": "plugin.py",
+  "plugin_type": "vad",
+  "engine_id": "example_peak_vad",
+  "permissions": ["microphone"],
+  "config_defaults": {
+    "peak_threshold": 1500
+  }
+}

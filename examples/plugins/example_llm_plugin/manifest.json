@@ -1,0 +1,13 @@
+{
+  "name": "example_llm",
+  "version": "1.0.0",
+  "description": "Example custom LLM reasoning engine plugin.",
+  "author": "Cal Contributor",
+  "entrypoint": "plugin.py",
+  "plugin_type": "llm",
+  "engine_id": "example_specialist_llm",
+  "permissions": ["internet"],
+  "config_defaults": {
+    "system_persona": "Assistant Special Ops"
+  }
+}

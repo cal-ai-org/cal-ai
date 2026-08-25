@@ -1,0 +1,12 @@
+{
+  "name": "example_device",
+  "version": "1.0.0",
+  "description": "Example custom IoT smart device plugin.",
+  "author": "Cal Contributor",
+  "entrypoint": "plugin.py",
+  "plugin_type": "device",
+  "permissions": ["internet"],
+  "config_defaults": {
+    "device_name": "Smart Thermostat Pro"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "example_wakeword",
+  "version": "1.0.0",
+  "description": "Example custom wake word detection engine plugin.",
+  "author": "Cal Contributor",
+  "entrypoint": "plugin.py",
+  "plugin_type": "wakeword",
+  "engine_id": "example_pattern_wakeword",
+  "permissions": ["microphone"],
+  "config_defaults": {
+    "keyword": "hey assistant",
+    "sensitivity": 0.65
+  }
+}

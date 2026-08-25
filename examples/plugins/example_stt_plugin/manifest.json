@@ -1,0 +1,13 @@
+{
+  "name": "example_stt",
+  "version": "1.0.0",
+  "description": "Example custom STT engine plugin.",
+  "author": "Cal Contributor",
+  "entrypoint": "plugin.py",
+  "plugin_type": "stt",
+  "engine_id": "example_fast_stt",
+  "permissions": ["microphone"],
+  "config_defaults": {
+    "model_tag": "v1-turbo"
+  }
+}

@@ -35,6 +35,11 @@ class VADManager:
     def active_engine(self) -> AbstractVADEngine:
         return self._engines[self._active_engine]
 
+    def register_engine(self, name: str, engine: AbstractVADEngine) -> None:
+        """Register a new or custom VAD engine."""
+        self._engines[name] = engine
+        logger.info(f"Registered VAD engine: '{name}'")
+
     def set_engine(self, name: str) -> None:
         if name not in self._engines:
             raise ValueError(f"VAD engine '{name}' is not registered.")

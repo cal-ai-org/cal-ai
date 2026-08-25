@@ -1,0 +1,13 @@
+{
+  "name": "example_memory",
+  "version": "1.0.0",
+  "description": "Example custom semantic vector memory database plugin.",
+  "author": "Cal Contributor",
+  "entrypoint": "plugin.py",
+  "plugin_type": "memory",
+  "engine_id": "example_fast_vector_store",
+  "permissions": ["filesystem"],
+  "config_defaults": {
+    "dimension": 64
+  }
+}
